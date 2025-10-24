@@ -1,0 +1,89 @@
+#root {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+
+
+.book-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: white;
+  max-width: 300px;
+  font-family: 'Arial', sans-serif;
+}
+
+
+
+.filter-section {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 2rem;
+}
+
+.tab {
+  cursor: pointer;
+  border-radius: 5px;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.tab.active {
+
+  background-color: #6f73c0;
+  color: white;
+}
+
+/* .tab:hover:not(.active) {
+  background-color: #6f73c0;
+} */
+
+.add-book-btn {
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+
+
+.sort-and-search-section{
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+}
+
+select{
+  font-size: 1.2rem;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: #6f73c0;
+  border: #6f73c0 solid 2px;
+}
+
+.search-input{
+  padding: 5px 10px;
+  font-size: 18px;
+  color: #6f73c0;
+  border: #6f73c0 solid 2px;
+  border-radius: 5px;
+}
+
+.book-cards{
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+}
