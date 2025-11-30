@@ -1,12 +1,10 @@
 #root {
   max-width: 1280px;
   width: 100%;
-  margin: 0 auto;
+  margin-inline: auto;
   padding: 1rem;
   text-align: center;
 }
-
-
 
 .book-card {
   border: 1px solid #e0e0e0;
@@ -18,16 +16,6 @@
   max-width: 300px;
   font-family: 'Arial', sans-serif;
 }
-
-
-
-.filter-section {
-  padding: 1.5rem 2rem;
-  border-bottom: 1px solid #e0e0e0;
-  display: flex;
-  justify-content: space-between;
-}
-
 .filter-tabs {
   display: flex;
   gap: 2rem;
@@ -56,9 +44,6 @@
   border-radius: 5px;
   cursor: pointer;
 }
-
-
-
 
 .sort-and-search-section{
   display: flex;

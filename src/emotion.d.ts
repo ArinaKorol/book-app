@@ -17,6 +17,17 @@ declare module "@emotion/react" {
       md: string;
       lg: string;
     };
-    
+    spacing: (factor: number) => string;
+    typography: {
+      fontFamily: string;
+      fontSize: string;
+      fontWeightRegular: number;
+      fontWeightBold: number;
+      lineHeight: number;
+    };
+    shadows: {
+      sm: string;
+      md: string;
+    };
   }
 }

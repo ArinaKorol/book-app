@@ -1,17 +1,19 @@
-import { ThemeProvider } from '@emotion/react'
-import './App.css'
-import { ModalProvider } from './context/ModalContext'
-import { HomePage } from './pages/HomePage'
-import { theme } from './theme'
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { ModalProvider } from "./components/modals/ModalProvider";
+import { HomePage } from './pages/HomePage';
+import { ProfilePage } from "./pages/ProfilePage";
 
-const App = () => {
+function App() {
   return (
-    <ThemeProvider theme={theme}>
-      <ModalProvider>
-        <HomePage/>
-      </ModalProvider>
-    </ThemeProvider>
-  )
+    <ModalProvider>
+      <BrowserRouter>
+        <Routes >
+          <Route path="/" element={<HomePage/>}/>
+          <Route path="profile" element={<ProfilePage/>}/>
+        </Routes>
+      </BrowserRouter>
+     </ModalProvider>
+  );
 }
 
-export default App
+export default App;

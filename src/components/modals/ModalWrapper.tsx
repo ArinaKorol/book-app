@@ -8,7 +8,12 @@ interface ModalWrapperProps {
   title: string;
 }
 
-export const ModalWrapper = ({ isOpen, onClose, children, title }: ModalWrapperProps) => {
+export const ModalWrapper = ({
+  isOpen,
+  onClose,
+  children,
+  title,
+}: ModalWrapperProps) => {
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
   }, [isOpen]);
@@ -20,11 +25,8 @@ export const ModalWrapper = ({ isOpen, onClose, children, title }: ModalWrapperP
       <Content>
         <Header>
           <Title>{title}</Title>
-          <CloseButton onClick={onClose}>×</CloseButton>
         </Header>
-        <MainContent>
-          {children}
-        </MainContent>
+        <MainContent>{children}</MainContent>
       </Content>
     </Overlay>
   );
@@ -44,8 +46,7 @@ const Overlay = styled.div`
 const Content = styled.div`
   background: rgba(0, 0, 0, 0.74);
   border-radius: 16px;
-  width: 900px;
-
+  width: 800px;
   max-height: 80vh;
   display: flex;
   flex-direction: column;
@@ -68,27 +69,6 @@ const MainContent = styled.div`
   overflow-y: auto;
   flex-grow: 1; /* Занимает все доступное пространство */
   scrollbar-width: thin;
-`;
-
-const CloseButton = styled.button`
-  background: none;
-  border: none;
-  font-size: 28px;
-  cursor: pointer;
-  line-height: 1;
-  color: #666;
-  padding: 0;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  
-  &:hover {
-    color: #000;
-    background: rgba(0, 0, 0, 0.1);
-    border-radius: 50%;
-  }
 `;
 
 const Title = styled.h1`
