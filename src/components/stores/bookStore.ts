@@ -1,4 +1,3 @@
-// stores/bookStore.ts
 import { makeAutoObservable } from 'mobx';
 import type { Book } from '../../types'; 
 import { localStorageService } from '../utils/localStorage'; 
@@ -35,7 +34,7 @@ export class BookStore {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       isFavorite: false,
-      isRead: false // По умолчанию книга не прочитана
+      isRead: false 
     };
 
     localStorageService.addBook(newBook);
@@ -102,7 +101,6 @@ export class BookStore {
     }
   }
 
-  // Получаем отсортированные книги с учетом фильтра
   get sortedBooks(): Book[] {
     const booksToSort = this.showOnlyFavorites ? this.favoriteBooks : this.userBooks;
     
@@ -150,29 +148,23 @@ export class BookStore {
   get favoriteBooks(): Book[] {
     return this.userBooks.filter(book => book.isFavorite);
   }
-
-  // Получаем прочитанные книги
   get readBooks(): Book[] {
     return this.userBooks.filter(book => book.isRead);
   }
 
-  // Получаем непрочитанные книги
   get unreadBooks(): Book[] {
     return this.userBooks.filter(book => !book.isRead);
   }
 
-  // Прогресс чтения (в процентах)
   get readingProgress(): number {
     if (this.userBooks.length === 0) return 0;
     return Math.round((this.readBooks.length / this.userBooks.length) * 100);
   }
 
-  // Общее количество страниц в прочитанных книгах
   get totalReadPages(): number {
     return this.readBooks.reduce((total, book) => total + book.pages, 0);
   }
 
-  // Поиск книг с учетом фильтра и сортировки
   searchBooks(query: string): Book[] {
     const booksToSearch = this.showOnlyFavorites ? this.favoriteBooks : this.userBooks;
     
@@ -190,7 +182,6 @@ export class BookStore {
     return this.applySorting(filtered);
   }
 
-  // Вспомогательный метод для применения сортировки
   private applySorting(books: Book[]): Book[] {
     return books.slice().sort((a, b) => {
       let aValue: string | number | boolean;

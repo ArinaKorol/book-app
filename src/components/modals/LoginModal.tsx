@@ -1,4 +1,3 @@
-// components/modals/LoginModal.tsx
 import React, { useState } from "react";
 import { Modal } from "./Modal";
 import { userStore } from "../stores/userStore";
@@ -254,7 +253,6 @@ export const LoginModal: React.FC<LoginModalProps> = observer(
           resetForm();
         } catch (error) {
           console.error("Ошибка входа:", error);
-          // Показать ошибку пользователю
         }
       }
     };

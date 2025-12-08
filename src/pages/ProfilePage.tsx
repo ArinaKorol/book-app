@@ -25,8 +25,7 @@ const ProfileHeader = styled.div`
 
 const UserInfo = styled.div`
   display: flex;
-  align-items: center;
-  gap: 20px;
+  gap: 30px;
   margin-bottom: 20px;
 `;
 
@@ -59,19 +58,18 @@ const RegistrationDate = styled.p`
 `;
 
 const StatsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
   margin-bottom: 30px;
 `;
 
 const StatCard = styled.div`
   background-color: #3d3d3d;
-  padding: 25px;
+  padding: 15px;
   border-radius: 12px;
-  text-align: center;
+  // text-align: center;
   border: 1px solid #4d4d4d;
-  transition: transform 0.3s ease, border-color 0.3s ease;
 
   &:hover {
     transform: translateY(-2px);
@@ -145,7 +143,7 @@ const ProgressSection = styled.div`
 `;
 
 export const ProfilePage = observer(() => {
-  const { currentModal, openModal, closeModal } = useModal();
+  const { currentModal, closeModal } = useModal();
   const { currentUser, isAuthenticated } = userStore;
   const { userBooks, readBooks, favoriteBooks, totalReadPages, readingProgress } = bookStore;
 
@@ -167,7 +165,6 @@ export const ProfilePage = observer(() => {
     );
   }
 
-  // Получаем последние 5 книг
   const recentBooks = userBooks.slice(0, 5);
   const favoriteBooksList = favoriteBooks.slice(0, 5);
 
@@ -175,10 +172,9 @@ export const ProfilePage = observer(() => {
     <>
       <Header />
       <AuthModalsManager />
-      
       <ProfileContainer>
-        {/* Основная информация о пользователе */}
         <ProfileHeader>
+        <>
           <UserInfo>
             <Avatar src="/avatar-dark-theme.svg" alt="Аватар пользователя" />
             <UserDetails>
@@ -191,14 +187,14 @@ export const ProfilePage = observer(() => {
               </RegistrationDate>
             </UserDetails>
           </UserInfo>
-        </ProfileHeader>
-
-        {/* Прогресс-бар */}
-        <ProgressSection>
+          </>
+          <ProgressSection>
           <ProgressBar />
         </ProgressSection>
+        </ProfileHeader>
 
-        {/* Статистика */}
+        
+
         <StatsGrid>
           <StatCard>
             <StatNumber>{userBooks.length}</StatNumber>
@@ -231,7 +227,6 @@ export const ProfilePage = observer(() => {
           </StatCard>
         </StatsGrid>
 
-        {/* Последние добавленные книги */}
         <Section>
           <SectionTitle>Последние добавленные книги</SectionTitle>
           {recentBooks.length > 0 ? (
@@ -256,7 +251,6 @@ export const ProfilePage = observer(() => {
           )}
         </Section>
 
-        {/* Любимые книги */}
         <Section>
           <SectionTitle>Любимые книги</SectionTitle>
           {favoriteBooksList.length > 0 ? (
@@ -279,24 +273,6 @@ export const ProfilePage = observer(() => {
             <EmptyMessage>Нет любимых книг</EmptyMessage>
           )}
         </Section>
-
-        {/* Кнопка регистрации (для демонстрации) */}
-        <div style={{ textAlign: 'center', marginTop: '30px' }}>
-          <button 
-            onClick={() => openModal("register")}
-            style={{
-              backgroundColor: '#6f73c0',
-              color: 'white',
-              border: 'none',
-              padding: '10px 20px',
-              borderRadius: '6px',
-              cursor: 'pointer',
-              fontSize: '1rem'
-            }}
-          >
-            Тест: Открыть регистрацию
-          </button>
-        </div>
       </ProfileContainer>
 
       <RegistrationModal

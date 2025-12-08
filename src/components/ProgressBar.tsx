@@ -1,5 +1,3 @@
-// components/ProgressBar.tsx
-import React from 'react';
 import styled from '@emotion/styled';
 import { observer } from 'mobx-react-lite';
 import { bookStore } from './stores/bookStore';
@@ -51,13 +49,7 @@ const ProgressFill = styled.div<{ progress: number }>`
     right: 0;
     bottom: 0;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    animation: shimmer 2s infinite;
-  }
-  
-  @keyframes shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-  }
+}
 `;
 
 const ProgressDetails = styled.div`

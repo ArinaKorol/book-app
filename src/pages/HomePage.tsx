@@ -1,4 +1,3 @@
-// import { BookCard } from "../components/Book";
 import { Header } from "../components/Header";
 import { RegistrationModal } from "../components/modals/RegistrationModal";
 import { ModalProvider } from "../components/modals/ModalProvider";

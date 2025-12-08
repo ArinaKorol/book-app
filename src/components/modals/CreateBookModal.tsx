@@ -6,7 +6,6 @@ import { observer } from "mobx-react-lite";
 import { ModalContext } from "../../context/ModalContext";
 import { bookStore } from "../stores/bookStore";
 
-
 interface CreateBookModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -180,17 +179,17 @@ const CancelButton = styled.button`
 `;
 
 const ErrorMessage = styled.span`
-  color: #ff6b6b;
+  color: #b44f4fff;
   font-size: 14px;
   margin-top: 4px;
 `;
 
 const SuccessMessage = styled.div`
-  color: #4caf50;
+  color: #4caf4fb1;
   background-color: rgba(76, 175, 80, 0.1);
   padding: 12px 16px;
   border-radius: 8px;
-  border: 1px solid #4caf50;
+  border: 1px solid #4caf4fb1;
   text-align: center;
   margin-bottom: 16px;
 `;
@@ -224,7 +223,6 @@ export const CreateBookModal: React.FC<CreateBookModalProps> = observer(({
       [name]: name === "year" || name === "pages" ? parseInt(value) || 0 : value
     }));
 
-    // Очищаем ошибку при изменении поля
     if (errors[name as keyof typeof errors]) {
       setErrors(prev => ({
         ...prev,
@@ -232,7 +230,6 @@ export const CreateBookModal: React.FC<CreateBookModalProps> = observer(({
       }));
     }
 
-    // Очищаем сообщение об успехе при изменении формы
     if (successMessage) {
       setSuccessMessage("");
     }
@@ -283,11 +280,9 @@ export const CreateBookModal: React.FC<CreateBookModalProps> = observer(({
     }
 
     try {
-      // Проверяем авторизацию пользователя
       if (!userStore.isAuthenticated || !userStore.currentUser) {
         setErrors({ title: "Для создания книги необходимо авторизоваться" });
         
-        // Предлагаем перейти к авторизации
         if (modalContext && confirm("Для создания книги необходимо авторизоваться. Перейти к авторизации?")) {
           onClose();
           modalContext.openModal('login');
@@ -295,7 +290,6 @@ export const CreateBookModal: React.FC<CreateBookModalProps> = observer(({
         return;
       }
 
-      // Создаем книгу через userStore
       bookStore.createBook({
         title: formData.title.trim(),
         author: formData.author.trim(),
@@ -305,14 +299,12 @@ export const CreateBookModal: React.FC<CreateBookModalProps> = observer(({
         isFavorite: false
       });
 
-      // Показываем сообщение об успехе
       setSuccessMessage("Книга успешно добавлена в вашу библиотеку!");
       
-      // Очищаем форму через 2 секунды и закрываем модалку
       setTimeout(() => {
         resetForm();
         onClose();
-      }, 2000);
+      }, 1000);
 
     } catch (error) {
       console.error('Ошибка при создании книги:', error);

@@ -1,4 +1,3 @@
-// stores/userStore.ts
 import { makeAutoObservable } from 'mobx';
 import type { User } from '../../types'; 
 import { localStorageService } from '../utils/localStorage'; 
@@ -9,7 +8,6 @@ export class UserStore {
 
   constructor() {
     makeAutoObservable(this);
-    // Привязываем контекст для всех методов
     this.logout = this.logout.bind(this);
     this.login = this.login.bind(this);
     this.register = this.register.bind(this);

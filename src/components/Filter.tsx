@@ -83,10 +83,6 @@ const BooksCounter = styled.span`
   margin-left: auto;
 `;
 
-const SortInfo = styled.span`
-  color: #6f73c0;
-  font-size: 0.85rem;
-`;
 
 export const Filters = observer(() => {
   const { currentModal, openModal, closeModal } = useModal();
@@ -152,10 +148,6 @@ export const Filters = observer(() => {
             <option value="description">По описанию</option>
             <option value="createdAt">По дате создания</option>
           </SortSelect>
-
-          <SortInfo>
-            {bookStore.sortDisplayName}
-          </SortInfo>
           
           <BooksCounter>
             {getBooksCountText()}

@@ -1,4 +1,3 @@
-// components/BookCard.tsx
 import React, { useState } from 'react';
 import styled from '@emotion/styled';
 import { observer } from 'mobx-react-lite';
@@ -6,6 +5,7 @@ import { userStore } from './stores/userStore';
 import { bookStore } from './stores/bookStore';
 import type { Book } from '../types';
 import { EditBookModal } from './modals/EditBookModal';
+import { BookCloseIcon, BookOpenIcon, HeartIcon, HeartIconFilled } from './Icons';
 
 const Card = styled.div`
   background-color: #2d2d2d;
@@ -34,7 +34,6 @@ const BookTitle = styled.h3`
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0;
-  flex: 1;
 `;
 
 const ActionButtons = styled.div`
@@ -47,13 +46,11 @@ const IconButton = styled.button<{ isActive?: boolean; color?: string }>`
   background: none;
   border: none;
   cursor: pointer;
-  padding: 4px;
-  color: ${props => props.isActive ? (props.color || '#ffd700') : '#666'};
+  padding: 2px;
   transition: all 0.3s ease;
   font-size: 1.5rem;
   
   &:hover {
-    color: ${props => props.isActive ? (props.color || '#ffed4e') : '#888'};
     transform: scale(1.1);
   }
 `;
@@ -69,9 +66,6 @@ const BookDescription = styled.p`
   font-size: 0.9rem;
   line-height: 1.4;
   margin: 0 0 16px 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
   overflow: hidden;
 `;
 
@@ -86,14 +80,12 @@ const BookMeta = styled.div`
 
 const MetaItem = styled.span`
   display: flex;
-  align-items: center;
   gap: 4px;
 `;
 
 const Badge = styled.span<{ variant: 'favorite' | 'read' }>`
   background-color: ${props => props.variant === 'favorite' ? '#ffd700' : '#6f73c0'};
   color: ${props => props.variant === 'favorite' ? '#000' : '#fff'};
-  padding: 2px 8px;
   border-radius: 12px;
   font-size: 0.75rem;
   font-weight: 600;
@@ -108,29 +100,14 @@ const ActionsContainer = styled.div`
 `;
 
 const ActionButton = styled.button<{ variant?: 'edit' | 'delete' }>`
-  padding: 8px 16px;
+  padding: 6px 6px;
   border: none;
   border-radius: 6px;
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
-  
-  ${props => props.variant === 'edit' ? `
-    background-color: #6f73c0;
-    color: white;
-    
-    &:hover {
-      background-color: #5a5eaa;
-    }
-  ` : `
-    background-color: #ff6b6b;
-    color: white;
-    
-    &:hover {
-      background-color: #ff5252;
-    }
-  `}
+
 
   &:disabled {
     background-color: #4a4a4a;
@@ -146,18 +123,18 @@ const DeleteConfirm = styled.div`
   background-color: rgba(255, 107, 107, 0.1);
   border: 1px solid #ff6b6b;
   border-radius: 6px;
-  padding: 12px;
-  margin-top: 12px;
+  padding: 3px;
+  // margin-top: 12px;
 `;
 
 const ConfirmText = styled.span`
   color: #ff6b6b;
   font-size: 0.85rem;
-  flex-grow: 1;
+  // flex-grow: 1;
 `;
 
 const ConfirmButton = styled.button<{ variant: 'confirm' | 'cancel' }>`
-  padding: 6px 12px;
+  padding: 6px 6px;
   border: none;
   border-radius: 4px;
   font-size: 0.8rem;
@@ -254,14 +231,14 @@ export const BookCard: React.FC<BookCardProps> = observer(({ book }) => {
               onClick={handleToggleRead}
               title={book.isRead ? 'Отметить как непрочитанную' : 'Отметить как прочитанную'}
             >
-              {book.isRead ? '📖' : '📘'}
+              {book.isRead ? <BookOpenIcon/> : <BookCloseIcon/>}
             </IconButton>
             <IconButton 
               isActive={book.isFavorite}
               onClick={handleToggleFavorite}
               title={book.isFavorite ? 'Убрать из любимых' : 'Добавить в любимые'}
             >
-              {book.isFavorite ? '★' : '☆'}
+              {book.isFavorite ? <HeartIcon/> : <HeartIconFilled/>}
             </IconButton>
           </ActionButtons>
         </BookHeader>
@@ -275,16 +252,6 @@ export const BookCard: React.FC<BookCardProps> = observer(({ book }) => {
           <MetaItem>
             Создано: {new Date(book.createdAt).toLocaleDateString('ru-RU')}
           </MetaItem>
-          {book.isFavorite && (
-            <MetaItem>
-              <Badge variant="favorite">Любимая</Badge>
-            </MetaItem>
-          )}
-          {book.isRead && (
-            <MetaItem>
-              <Badge variant="read">Прочитано</Badge>
-            </MetaItem>
-          )}
         </BookMeta>
 
         <ActionsContainer>

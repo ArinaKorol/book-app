@@ -1,13 +1,10 @@
-// components/modals/EditBookModal.tsx
 import React, { useState } from "react";
 import styled from "@emotion/styled";
 import { Modal } from "./Modal";
-// import { userStore } from "../stores/userStore";
 import { observer } from "mobx-react-lite";
 import type { Book } from "../../types";
 import { bookStore } from "../stores/bookStore";
 
-// Используем те же стили что и для CreateBookModal, можно вынести в общий файл
 const ModalWindow = styled.div`
   position: fixed;
   z-index: 1000;
@@ -265,7 +262,6 @@ export const EditBookModal: React.FC<EditBookModalProps> = observer(({
   };
 
   const handleCancel = () => {
-    // Сбрасываем форму к исходным значениям книги
     setFormData({
       title: book.title,
       author: book.author,

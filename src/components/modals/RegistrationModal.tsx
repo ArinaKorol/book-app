@@ -1,10 +1,9 @@
-// components/modals/RegistrationModal.tsx
 import React, { useState, useContext } from "react";
 import { Modal } from "./Modal";
 import { userStore } from "../stores/userStore";
 import { observer } from "mobx-react-lite";
 import styled from "@emotion/styled";
-import { ModalContext } from "../../context/ModalContext"; // Добавьте этот импорт
+import { ModalContext } from "../../context/ModalContext";
 
 interface FormData {
   firstName: string;
@@ -221,7 +220,7 @@ interface RegistrationModalProps {
 
 export const RegistrationModal: React.FC<RegistrationModalProps> = observer(
   ({ isOpen, onClose, onSwitchToLogin }) => {
-    const modalContext = useContext(ModalContext); // Добавьте контекст
+    const modalContext = useContext(ModalContext);
     const [formData, setFormData] = useState<FormData>({
       firstName: "",
       lastName: "",

@@ -1,4 +1,3 @@
-// components/BookList.tsx
 import React, { useState } from 'react';
 import styled from '@emotion/styled';
 import { observer } from 'mobx-react-lite';
@@ -39,29 +38,13 @@ const EmptyMessage = styled.div`
   padding: 40px;
 `;
 
-const FilterInfo = styled.div`
-  color: #6f73c0;
-  margin-bottom: 16px;
-  font-size: 0.9rem;
-  text-align: center;
-`;
-
-const SortInfo = styled.div`
-  color: #888;
-  margin-bottom: 16px;
-  font-size: 0.85rem;
-  text-align: center;
-  font-style: italic;
-`;
 
 export const BookList: React.FC = observer(() => {
   const [search, setSearch] = useState('');
   const { isAuthenticated } = userStore;
 
-  // Используем sortedBooks из bookStore, который уже учитывает и фильтр и сортировку
   const booksToShow = bookStore.sortedBooks;
 
-  // Применяем поиск к уже отсортированным книгам
   const filteredBooks = booksToShow.filter(book =>
     book.title.toLowerCase().includes(search.toLowerCase()) ||
     book.author.toLowerCase().includes(search.toLowerCase()) ||
@@ -83,16 +66,6 @@ export const BookList: React.FC = observer(() => {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
-
-      {bookStore.showOnlyFavorites && (
-        <FilterInfo>
-          Показаны только любимые книги ({bookStore.favoriteBooks.length})
-        </FilterInfo>
-      )}
-
-      <SortInfo>
-        Сортировка: {bookStore.sortDisplayName}
-      </SortInfo>
 
       {filteredBooks.length === 0 ? (
         <EmptyMessage>

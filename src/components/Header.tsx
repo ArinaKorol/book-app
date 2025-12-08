@@ -69,21 +69,6 @@ const PersonalAccountInfo = styled.div`
   font-weight: 500;
 `;
 
-const LoginButton = styled.button`
-  background-color: #6f73c0;
-  color: white;
-  border: none;
-  padding: 7px 14px;
-  border-radius: 6px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.3s;
-
-  &:hover {
-    background-color: #5a5eaa;
-  }
-`;
-
 const UserMenu = styled.div`
   display: flex;
   align-items: center;
@@ -132,10 +117,6 @@ export const Header = observer((props: HeaderProps) => {
     props.onLogoutClick?.();
   };
 
-  const handleLogin = () => {
-    props.onLoginClick?.();
-  };
-
   const handleProfileClick = () => {
     navigate('/profile');
   };
@@ -152,7 +133,6 @@ export const Header = observer((props: HeaderProps) => {
             <Avatar src="/avatar-dark-theme.svg" alt="avatar" />
             {isAuthenticated && currentUser ? (
               <>
-                {/* Кликабельный профиль */}
                 <ProfileLink to="/profile" onClick={handleProfileClick}>
                   <PersonalAccountInfo>
                     {currentUser.firstName} {currentUser.lastName}
@@ -164,7 +144,6 @@ export const Header = observer((props: HeaderProps) => {
             ) : (
               <>
                 <PersonalAccountInfo>{"Пользователь"}</PersonalAccountInfo>
-                <LoginButton onClick={handleLogin}>Войти</LoginButton>
               </>
             )}
           </PersonalAccount>

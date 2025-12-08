@@ -1,4 +1,3 @@
-// Пример использования в родительском компоненте
 import React, { useState } from "react";
 import { CreateBookModal } from "./modals/CreateBookModal";
 
@@ -20,7 +19,7 @@ export const ParentComponent: React.FC = () => {
   const handleBookCreate = (bookData: Omit<Book, "id">) => {
     const newBook: Book = {
       ...bookData,
-      id: crypto.randomUUID() // или другой способ генерации ID
+      id: crypto.randomUUID()
     };
     
     setBooks(prev => [...prev, newBook]);
